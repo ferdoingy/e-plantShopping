@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import { useDispatch } from 'react-redux';
+import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    // Guarda qué plantas ya se agregaron, por nombre. Ejemplo: { "Snake Plant": true }
+    const [addedToCart, setAddedToCart] = useState({});
+    const dispatch = useDispatch();
 
     const plantsArray = [
         {
@@ -252,6 +257,17 @@ function ProductList({ onHomeClick }) {
         e.preventDefault();
         setShowCart(false);
     };
+
+    const handleAddToCart = (plant) => {
+        // Manda la planta al carrito global (Redux), así cualquier componente puede verla
+        dispatch(addItem(plant));
+
+        // Marca la planta como agregada sin perder las que ya estaban marcadas
+        setAddedToCart((prev) => ({
+            ...prev,
+            [plant.name]: true,
+        }));
+    };
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -274,8 +290,33 @@ function ProductList({ onHomeClick }) {
             </div>
             {!showCart ? (
                 <div className="product-grid">
+                    {/* Primero recorremos cada categoría y luego las plantas que tiene dentro */}
+                    {plantsArray.map((category) => (
+                        <div key={category.category}>
+                            <h1 className="plantname_heading">
+                                <div className="plant_heading">{category.category}</div>
+                            </h1>
 
-
+                            <div className="product-list">
+                                {category.plants.map((plant) => (
+                                    // El nombre no se repite dentro de una misma categoría, por eso sirve como key
+                                    <div className="product-card" key={plant.name}>
+                                        <img className="product-image" src={plant.image} alt={plant.name} />
+                                        <div className="product-title">{plant.name}</div>
+                                        <div className="product-description">{plant.description}</div>
+                                        <div className="product-price">{plant.cost}</div>
+                                        <button
+                                            className={addedToCart[plant.name] ? 'product-button added-to-cart' : 'product-button'}
+                                            onClick={() => handleAddToCart(plant)}
+                                            disabled={addedToCart[plant.name]}
+                                        >
+                                            {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+                                        </button>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
                 </div>
             ) : (
                 <CartItem onContinueShopping={handleContinueShopping} />
@@ -285,3 +326,5 @@ function ProductList({ onHomeClick }) {
 }
 
 export default ProductList;
+
+// 「FerV」
