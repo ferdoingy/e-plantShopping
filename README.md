@@ -1,1 +1,2 @@
-# coding-project-template
+# e-plantShopping
+- Mi proyecto es una tienda en línea de plantas llamada Paradise Nursery, hecha con React. La página de inicio tiene un mensaje de bienvenida ("Where Green Meets Serenity") y un botón Get Started que lleva al catálogo. Ahí hay plantas agrupadas por categoría, como las purificadoras de aire, cada una con foto, descripción y precio. También tengo una sección "About Us" con la misión de la tienda y un carrito que usa Redux Toolkit para guardar los productos.
