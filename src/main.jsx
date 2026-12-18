@@ -6,8 +6,11 @@ import { Provider } from 'react-redux'
 import store from './store.js'
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
+    {/* Provider le da acceso a la tienda de Redux a todos los componentes dentro de App */}
     <Provider store={store}>
-    <App />
+      <App />
     </Provider>
   </React.StrictMode>,
 )
+
+// 「FerV」
